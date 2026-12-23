@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4186506423895160"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<title>Master Prompt Generator</title>
+<meta name="claude:search" content="A prompt builder for ChatGPT, Gemini, Claude and other AI chatbots. Type a rough idea, choose the task type, tone and format, then copy a structured master prompt. Also known as a prompt generator or prompt maker.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: heading, then inputs on the left and the live prompt sheet on the right */
+:root{--bg:#eef1f8;--card:#fff;--fg:#151a33;--mute:#59607d;--line:#cfd5e6;--accent:#3346d3;--on:#fff;--soft:#e3e7fb;
+--head:"Space Grotesk",system-ui,sans-serif;--body:Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1224;--card:#181c33;--fg:#e8eaf6;--mute:#a1a8c6;--line:#30365a;--accent:#93a1ff;--on:#10132a;--soft:#252b52;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1224;--card:#181c33;--fg:#e8eaf6;--mute:#a1a8c6;--line:#30365a;--accent:#93a1ff;--on:#10132a;--soft:#252b52;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--body)}
+.wrap{max-width:1120px;margin:auto;padding-block:32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:700 clamp(30px,5vw,48px)/1.1 var(--head);margin:0 0 8px;letter-spacing:-.02em}
+h2{font:700 18px var(--head);margin:0}
+.sub{color:var(--mute);margin:0 0 24px;max-width:60ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}
+@media (max-width:800px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+label,.lab{font-weight:600;font-size:13px;display:flex;flex-direction:column;gap:5px}
+input,select,textarea{font:inherit;font-weight:400;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:9px 11px;width:100%}
+textarea{resize:vertical}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+button,.go{font:600 14px var(--body);border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:7px;padding:8px 14px;cursor:pointer;text-decoration:none}
+button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.big{font-size:17px;padding:13px}
+button:disabled{opacity:.5;cursor:default}
+.primary{background:var(--accent);border-color:var(--accent);color:var(--on)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.check{flex-direction:row;align-items:center;font-weight:400;font-size:14px}
+.check input{width:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 var(--mono);background:var(--soft);border-radius:7px;padding:16px;max-height:560px;overflow:auto}
+.meta{color:var(--mute);font-size:13px;margin:0}
+#history{display:flex;flex-direction:column;gap:8px}
+#history button{text-align:left;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%}
+.ad{min-height:100px;margin:20px 0;display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);border-radius:10px;color:var(--mute);font-size:12px;overflow:hidden}
+.ad.tall{min-height:250px;margin:0}
+footer{color:var(--mute);font-size:13px;margin-top:24px}
+</style>
+<div class="wrap">
+<h1>Master Prompt Generator</h1>
+<p class="sub">Describe your idea, list the features and say what the AI should do. You get one master prompt that explains your idea clearly, ready to paste into ChatGPT, Gemini, Claude or another AI.</p>
+<!-- AD SPACE: top banner. Paste your ad code inside this div and remove the word "Advertisement". -->
+<div class="ad">Advertisement</div>
+<div class="grid">
+<form class="panel" id="form">
+ <h2>1. Your idea</h2>
+ <label for="idea">What do you want to build or do?<textarea id="idea" rows="4" placeholder="e.g. An attendance tracker app for college students"></textarea></label>
+ <label for="aud">Who is it for? (optional)<input id="aud" placeholder="e.g. college students"></label>
+ <h2>2. Features</h2>
+ <label for="feat">One feature per line<textarea id="feat" rows="4" placeholder="e.g. Mark attendance daily"></textarea></label>
+ <h2>3. The AI</h2>
+ <label for="role">What should the AI be and do?<textarea id="role" rows="2" placeholder="Leave empty to choose automatically"></textarea></label>
+ <div class="lab">Which AI will you use?<div class="chips" id="ai" role="group" aria-label="Target AI"></div></div>
+ <label for="rules">Limits or preferences (optional)<input id="rules" placeholder="e.g. free tools only, simple English"></label>
+ <label class="check"><input type="checkbox" id="ask" checked>Let the AI ask me questions before starting</label>
+ <button class="primary big" type="button" id="gen">Generate master prompt</button>
+</form>
+<div class="panel">
+ <div class="top"><h2>Your master prompt</h2><button class="primary" id="copy" type="button">Copy prompt</button></div>
+ <p class="meta" id="status" aria-live="polite">Fill in the boxes, then press Generate.</p>
+ <pre id="out" tabindex="0"></pre>
+ <p class="meta" id="count" aria-live="polite"></p>
+ <div class="chips"><a class="go" id="open" target="_blank" rel="noopener"></a><button type="button" id="save">Save to history</button></div>
+ <div id="history"></div>
+ <!-- AD SPACE: below the prompt. Paste your ad code inside this div and remove the word "Advertisement". -->
+<div class="ad tall">Advertisement</div>
+</div>
+</div>
+<!-- AD SPACE: bottom banner. Paste your ad code inside this div and remove the word "Advertisement". -->
+<div class="ad">Advertisement</div>
+<footer>On Claude, Generate uses AI and counts toward your usage. Elsewhere it builds the prompt in your browser. Saved prompts stay on this device.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const AIS={ChatGPT:"https://chatgpt.com/",Gemini:"https://gemini.google.com/app",Claude:"https://claude.ai/new","Other AI":""};
+const FIELDS=["idea","aud","feat","role","rules","ask"];
+let ai="ChatGPT",written="",sample=null,ctl=null;
+for(const n in AIS){const b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=()=>{ai=n;reset()};$("ai").append(b)}
+const val=id=>$(id).value.trim();
+const feats=()=>val("feat").split("\n").map(x=>x.replace(/^\s*[-*\u2022\d.)]+\s*/,"")).filter(Boolean);
+const KINDS=[
+["image",/\b(image|poster|logo|photo|picture|illustration|thumbnail|wallpaper)\b/i],
+["video",/\b(video|reel|youtube|shorts|animation|film)\b/i],
+["software",/\b(app|website|web ?site|software|code|coding|program|api|game|bot|dashboard|tool|system|project)\b/i],
+["study",/\b(learn|study|exam|course|teach|revision|syllabus|notes)\b/i],
+["business",/\b(business|startup|shop|sell|marketing|brand|customers?|product)\b/i],
+["writing",/\b(write|story|book|novel|blog|article|email|resume|letter|essay|script)\b/i]];
+const PLAN={
+image:["an art director",["Create the image described above.","Use the listed features as visual elements.","Set composition, lighting, colours and style to suit the audience."],"The finished image, then one line on the choices made."],
+video:["a video director and scriptwriter",["Write the hook for the first 3 seconds.","Break the video into scenes with timing, visuals and voice-over.","Suggest music, captions and editing style."],"A scene-by-scene table."],
+software:["a senior software developer and product designer",["Define the problem and the main user journeys.","Design the screens, data model and tech stack.","Break the build into milestones and write the code for the first one.","Explain how to test and release it."],"Headings, a feature table and code blocks."],
+study:["a patient teacher",["Check what I already know.","Split the topic into stages from basic to advanced.","Give examples and practice tasks for each stage.","Add a way to measure progress."],"A week-by-week plan with exercises."],
+business:["a practical startup advisor",["Analyse the customer, the problem and competitors.","Work out costs, pricing and risks.","Plan how to get the first 10 customers.","Suggest the cheapest way to test it."],"A short business plan with a cost table."],
+writing:["a professional writer and editor",["Propose an outline and get the tone right.","Write the full draft with a strong opening.","Edit it to remove repetition."],"The finished piece, ready to use."],
+general:["an experienced expert in this subject",["Work out the real goal behind the idea.","Give a complete, practical plan.","List likely difficulties and next steps."],"Clear headings and numbered steps."]};
+const STYLE={ChatGPT:"Work through this in stages and ask me to confirm before moving to the next stage.",
+Gemini:"Begin with a short summary table, then expand each part. Say which facts I should verify.",
+Claude:"Think through the trade-offs before answering, and explain why you chose your approach.",
+"Other AI":"Keep the answer in one complete reply using plain text."};
+function kind(){const t=val("idea");const k=KINDS.find(x=>x[1].test(t));return k?k[0]:"general"}
+function draft(){
+ const idea=val("idea");if(!idea)return "";
+ const f=feats(),aud=val("aud"),rules=val("rules"),[role,tasks,output]=PLAN[kind()];
+ const list=a=>a.map(x=>"- "+x).join("\n");
+ const parts=[["Role",val("role")||"Act as "+role+"."],
+ ["The idea","Here is what I want: "+idea+(aud?"\nIt is for: "+aud:"")]];
+ if(f.length)parts.push(["Features",f.map((x,i)=>(i+1)+". "+x).join("\n")]);
+ const t=["First restate my idea in your own words so I can confirm it.",...tasks];
+ if(f.length)t.push("Cover each of these: "+f.join("; ")+".");
+ parts.push(["Your task",list(t)],["Output",output]);
+ if(rules)parts.push(["Limits",rules]);
+ parts.push(["How to work",STYLE[ai]]);
+ if($("ask").checked)parts.push(["Before you start","If key information is missing, ask me up to 3 short questions and wait for my answers."]);
+ const fmt={ChatGPT:([h,b])=>"## "+h+"\n"+b,Gemini:([h,b])=>"**"+h+":**\n"+b,
+  Claude:([h,b])=>{const t=h.toLowerCase().replace(/ /g,"_");return "<"+t+">\n"+b+"\n</"+t+">"},"Other AI":([h,b])=>h.toUpperCase()+":\n"+b};
+ return parts.map(fmt[ai]).join("\n\n");
+}
+function show(){
+ for(const b of $("ai").children)b.setAttribute("aria-pressed",b.textContent===ai);
+ const text=written;
+ $("out").textContent=text||"Your master prompt will appear here.";
+ $("count").textContent=text?text.split(/\s+/).length+" words, for "+ai:"";
+ $("copy").disabled=$("save").disabled=!text;
+ $("gen").disabled=!val("idea")&&!ctl;
+ $("open").hidden=!AIS[ai];
+ if(AIS[ai]){$("open").href=AIS[ai];$("open").textContent="Open "+ai}
+}
+function reset(){if(ctl)ctl.abort();written="";$("status").textContent="Press Generate to create your prompt.";show()}
+$("gen").onclick=async()=>{
+ if(ctl){ctl.abort();return}
+ if(!val("idea"))return;
+ written=draft();
+ if(!sample){$("status").textContent="Generated. Read it through, then copy it.";show();reveal();return}
+ const c=ctl=new AbortController();$("gen").textContent="Stop";$("status").textContent="Writing your master prompt...";show();reveal();
+ const before=written;
+ try{
+  const r=await sample("Write one master prompt that the user will paste into "+ai+". Write it in the user's voice, addressed to that AI. First explain the idea clearly: what it is, the problem it solves, who it is for. Fix spelling and unclear wording without changing the meaning. Then describe every listed feature and how it should behave, state the AI's role and task, the limits, and the expected output format. "+($("ask").checked?"Tell the AI to ask up to 3 questions first if key details are missing. ":"")+"Do not add features the user did not ask for; optional ideas go under a heading marked as suggestions for the AI to offer. Shape the sections and steps around this particular idea, without generic lines that would fit any idea. Reply with the prompt only.\n\n"+JSON.stringify({idea:val("idea"),audience:val("aud"),features:feats(),ai_role:val("role"),limits:val("rules")}),
+   {signal:c.signal,cache:false,onText:({text})=>{if(ctl===c){written=text;show()}}});
+  if(ctl===c){written=r.text;$("status").textContent=r.truncated?"Written by AI, but cut off. Try fewer features.":"Written by AI. Read it through before you use it."}
+ }catch(e){
+  if(ctl===c){written=before;
+   $("status").textContent=c.signal.aborted?"Stopped.":e.code==="rate_limited"?"Usage limit reached, so this is the basic version. Try again later.":"AI writing is not available right now, so this is the basic version.";}
+ }
+ if(ctl===c){ctl=null;$("gen").textContent="Generate master prompt";show()}
+};
+function reveal(){$("out").scrollIntoView({block:"nearest",behavior:"smooth"})}
+function stopAll(){if(ctl){ctl.abort();ctl=null;$("gen").textContent="Generate master prompt"}}
+$("copy").onclick=async()=>{
+ try{await navigator.clipboard.writeText($("out").textContent);$("status").textContent="Copied. Paste it into "+ai+"."}
+ catch(e){const r=document.createRange();r.selectNodeContents($("out"));getSelection().removeAllRanges();getSelection().addRange(r);$("status").textContent="Prompt selected. Press Ctrl+C or long-press to copy."}
+};
+let saved=[];try{saved=JSON.parse(localStorage.getItem("mpg2")||"[]")}catch(e){}
+function history_(){
+ $("history").replaceChildren();if(!saved.length)return;
+ const h=document.createElement("h2");h.textContent="History";$("history").append(h);
+ for(const s of saved){const b=document.createElement("button");b.type="button";b.textContent=s.ai+": "+s.f.idea;
+  b.onclick=()=>{stopAll();ai=s.ai;for(const k of FIELDS){const el=$(k);el.type==="checkbox"?el.checked=s.f[k]:el.value=s.f[k]}written=s.w;$("status").textContent="Loaded from history.";show()};$("history").append(b)}
+}
+$("save").onclick=()=>{
+ const f={};for(const k of FIELDS){const el=$(k);f[k]=el.type==="checkbox"?el.checked:el.value}
+ saved=[{ai,f,w:written},...saved].slice(0,6);
+ try{localStorage.setItem("mpg2",JSON.stringify(saved))}catch(e){}
+ history_();
+};
+$("form").onsubmit=e=>e.preventDefault();
+$("form").oninput=()=>{stopAll();reset()};
+show();history_();
+window.claude?.use?.("sample").then(s=>{sample=s});
+</script>
+</body>
+</html>
