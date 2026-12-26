@@ -2,58 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>body{margin:0}[hidden]{display:none!important}</style>
+<meta name="google-adsense-account" content="ca-pub-4186506423895160">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Master Prompt Generator</title>
+<meta name="description" content="Turn your idea and features into a clear, structured prompt for ChatGPT, Gemini, Claude and other AI tools.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4186506423895160"
      crossorigin="anonymous"></script>
 </head>
 <body>
-<title>Master Prompt Generator</title>
-<meta name="claude:search" content="A prompt builder for ChatGPT, Gemini, Claude and other AI chatbots. Type a rough idea, choose the task type, tone and format, then copy a structured master prompt. Also known as a prompt generator or prompt maker.">
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
-<style>
-/* Layout: heading, then inputs on the left and the live prompt sheet on the right */
-:root{--bg:#eef1f8;--card:#fff;--fg:#151a33;--mute:#59607d;--line:#cfd5e6;--accent:#3346d3;--on:#fff;--soft:#e3e7fb;
---head:"Space Grotesk",system-ui,sans-serif;--body:Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1224;--card:#181c33;--fg:#e8eaf6;--mute:#a1a8c6;--line:#30365a;--accent:#93a1ff;--on:#10132a;--soft:#252b52;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1224;--card:#181c33;--fg:#e8eaf6;--mute:#a1a8c6;--line:#30365a;--accent:#93a1ff;--on:#10132a;--soft:#252b52;color-scheme:dark}
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--body)}
-.wrap{max-width:1120px;margin:auto;padding-block:32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1{font:700 clamp(30px,5vw,48px)/1.1 var(--head);margin:0 0 8px;letter-spacing:-.02em}
-h2{font:700 18px var(--head);margin:0}
-.sub{color:var(--mute);margin:0 0 24px;max-width:60ch}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}
-@media (max-width:800px){.grid{grid-template-columns:minmax(0,1fr)}}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
-label,.lab{font-weight:600;font-size:13px;display:flex;flex-direction:column;gap:5px}
-input,select,textarea{font:inherit;font-weight:400;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:9px 11px;width:100%}
-textarea{resize:vertical}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-button,.go{font:600 14px var(--body);border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:7px;padding:8px 14px;cursor:pointer;text-decoration:none}
-button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on)}
-.big{font-size:17px;padding:13px}
-button:disabled{opacity:.5;cursor:default}
-.primary{background:var(--accent);border-color:var(--accent);color:var(--on)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.check{flex-direction:row;align-items:center;font-weight:400;font-size:14px}
-.check input{width:auto}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 var(--mono);background:var(--soft);border-radius:7px;padding:16px;max-height:560px;overflow:auto}
-.meta{color:var(--mute);font-size:13px;margin:0}
-#history{display:flex;flex-direction:column;gap:8px}
-#history button{text-align:left;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%}
-.ad{min-height:100px;margin:20px 0;display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);border-radius:10px;color:var(--mute);font-size:12px;overflow:hidden}
-.ad.tall{min-height:250px;margin:0}
-footer{color:var(--mute);font-size:13px;margin-top:24px}
-</style>
 <div class="wrap">
 <h1>Master Prompt Generator</h1>
 <p class="sub">Describe your idea, list the features and say what the AI should do. You get one master prompt that explains your idea clearly, ready to paste into ChatGPT, Gemini, Claude or another AI.</p>
-<!-- AD SPACE: top banner. Paste your ad code inside this div and remove the word "Advertisement". -->
-<div class="ad">Advertisement</div>
 <div class="grid">
 <form class="panel" id="form">
  <h2>1. Your idea</h2>
@@ -75,13 +36,17 @@ footer{color:var(--mute);font-size:13px;margin-top:24px}
  <p class="meta" id="count" aria-live="polite"></p>
  <div class="chips"><a class="go" id="open" target="_blank" rel="noopener"></a><button type="button" id="save">Save to history</button></div>
  <div id="history"></div>
- <!-- AD SPACE: below the prompt. Paste your ad code inside this div and remove the word "Advertisement". -->
-<div class="ad tall">Advertisement</div>
+ </div>
 </div>
-</div>
-<!-- AD SPACE: bottom banner. Paste your ad code inside this div and remove the word "Advertisement". -->
-<div class="ad">Advertisement</div>
-<footer>On Claude, Generate uses AI and counts toward your usage. Elsewhere it builds the prompt in your browser. Saved prompts stay on this device.</footer>
+<section class="guide page">
+<h2>How to write a good prompt</h2>
+<p><b>Say what you want to make.</b> "A budget app for hostel students" gives the AI far more to work with than "an app".</p>
+<p><b>Name the audience.</b> The same idea needs a different answer for a beginner and for an expert.</p>
+<p><b>List features one per line.</b> Separate lines make it less likely that the AI skips one.</p>
+<p><b>Set limits.</b> Mention your budget, tools, deadline or preferred language.</p>
+<p><b>Check the reply.</b> AI tools can be wrong, so confirm important facts before you rely on them.</p>
+</section>
+<footer><a href="index.html">Home</a><a href="about.html">About</a><a href="privacy.html">Privacy policy</a><a href="contact.html">Contact</a></footer>
 </div>
 <script>
 const $=id=>document.getElementById(id);
@@ -180,5 +145,6 @@ $("form").oninput=()=>{stopAll();reset()};
 show();history_();
 window.claude?.use?.("sample").then(s=>{sample=s});
 </script>
+
 </body>
 </html>
